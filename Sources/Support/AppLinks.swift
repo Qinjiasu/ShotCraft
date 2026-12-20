@@ -9,7 +9,7 @@ enum AppLinks {
     static let mail = "gegesuiyuan@gmail.com"
 
     /// App Store 上的数字 ID（App Store Connect 建档后填入）。
-    static let appStoreID = "0000000000"
+    static let appStoreID = "6849853395"
 
     static var mailto: URL? {
         URL(string: "mailto:\(mail)?subject=ShotCraft%20Feedback")

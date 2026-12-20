@@ -137,7 +137,7 @@ enum StitchRenderer {
                 ctx.saveGState()
                 ctx.addPath(ImageUtil.roundedPath(rect, radius: spec.radius).cgPath)
                 ctx.clip()
-                item.image.draw(in: rect)
+                item.draw(in: rect)
                 ctx.restoreGState()
             }
         }

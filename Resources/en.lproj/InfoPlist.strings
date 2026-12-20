@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "ShotCraft";
+"CFBundleName" = "ShotCraft";
+"NSPhotoLibraryUsageDescription" = "ShotCraft reads only the screenshots and photos you pick, to build mockups, stitch long images, add privacy marks and slice them into grids. Everything is processed on this device and never uploaded.";
+"NSPhotoLibraryAddUsageDescription" = "ShotCraft saves the HD images you export to your photo library.";

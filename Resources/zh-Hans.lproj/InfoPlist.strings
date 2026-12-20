@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "ShotCraft";
+"CFBundleName" = "ShotCraft";
+"NSPhotoLibraryUsageDescription" = "ShotCraft 需要读取你挑选的截图与照片，用来制作样机、拼接长图、隐私标注与切片。图片只在本机处理，不会上传到任何服务器。";
+"NSPhotoLibraryAddUsageDescription" = "ShotCraft 会把导出的高清图片保存到你的相册。";

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="ShotCraft · 截图工坊" data-title-en="ShotCraft · pocket screenshot studio">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShotCraft · 截图工坊</title>
+<meta name="description" content="ShotCraft 截图工坊：样机套壳、长图拼接、隐私马赛克与防盗水印、九宫格切片，四合一纯本地离线处理。$0.99 一次买断，无订阅。">
+<style>
+  :root { --bg:#F2EFE9; --card:#FCFBF8; --card2:#FFFFFF; --line:rgba(27,25,23,.12);
+          --text:#1B1917; --text2:#4B453D; --muted:rgba(107,100,91,.96); --accent:#C8431F; --accent2:#A53515;
+          --soft:rgba(200,67,31,.10); --gold:#B07A12; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:0 0 60px; color:var(--text);
+         background:radial-gradient(900px 520px at 90% -8%, rgba(200,67,31,.14), transparent 60%),
+                    radial-gradient(720px 460px at -10% 88%, rgba(200,67,31,.08), transparent 65%), var(--bg);
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+         line-height:1.72; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 0; }
+  .topbar { display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+  .logo { width:52px; height:52px; border-radius:14px; overflow:hidden; flex:0 0 auto;
+          box-shadow:0 12px 28px -12px rgba(163,49,18,.65); }
+  .logo img { width:100%; height:100%; display:block; object-fit:cover; }
+  .brand { font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:var(--accent); font-weight:800; }
+  .sub-brand { font-size:12px; color:var(--muted); }
+  .lang { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--text);
+          border-radius:999px; padding:6px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent);
+           background:var(--soft); border:1px solid rgba(200,67,31,.32); border-radius:999px;
+           padding:3px 12px; margin-bottom:16px; }
+  h1 { font-size:46px; line-height:1.1; margin:0 0 10px; letter-spacing:.2px; font-weight:800; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--text2); font-size:16.5px; margin:0 0 26px; }
+  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:20px; color:var(--text); }
+  .tile span { font-size:12px; color:var(--muted); }
+  h2 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:34px 0 12px; font-weight:800; }
+  ul.features { list-style:none; padding:0; margin:0; }
+  ul.features li { position:relative; padding:11px 0 11px 24px; border-bottom:1px solid rgba(27,25,23,.09);
+                   font-size:14.5px; color:var(--text2); }
+  ul.features li:before { content:""; position:absolute; left:4px; top:19px; width:7px; height:7px; border-radius:50%;
+                          background:var(--accent); opacity:.85; }
+  ul.features li b { color:var(--text); font-weight:700; }
+  .note { font-size:13px; color:var(--muted); border-left:3px solid var(--accent); padding:2px 0 2px 12px; margin:24px 0; }
+  a.card { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px;
+           padding:16px 18px; margin-bottom:10px; color:var(--text); transition:border-color .15s ease; }
+  a.card:hover { border-color:rgba(200,67,31,.55); }
+  a.card strong { display:block; font-size:15px; margin-bottom:3px; }
+  a.card span { font-size:13px; color:var(--muted); }
+  footer { margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:520px) { h1 { font-size:38px; } .tiles { grid-template-columns:1fr; } }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121110; --card:#1C1A18; --card2:#24211E; --line:rgba(245,241,234,.13);
+            --text:#F5F1EA; --text2:#D9D2C7; --muted:rgba(185,177,165,.95); --accent:#FF876B; --accent2:#FFAD97;
+            --soft:rgba(255,135,107,.16); --gold:#F2B84B; }
+    body { background:radial-gradient(900px 520px at 90% -8%, rgba(255,135,107,.16), transparent 60%),
+                      radial-gradient(720px 460px at -10% 88%, rgba(255,135,107,.08), transparent 65%), var(--bg); }
+    ul.features li { border-bottom-color:rgba(245,241,234,.09); }
+    .badge { border-color:rgba(255,135,107,.36); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><img src="icon.png" alt="ShotCraft"></div>
+    <div>
+      <div class="brand">ShotCraft</div>
+      <div class="sub-brand" data-zh="口袋里的截图工坊 · 四合一本地离线" data-en="Pocket screenshot studio · 4-in-1, on-device">口袋里的截图工坊 · 四合一本地离线</div>
+    </div>
+    <button class="lang" id="langBtn" type="button">EN</button>
+  </div>
+
+  <span class="badge" data-zh="iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传" data-en="iOS 17+ · $0.99 one-time · no subscription · no ads · no uploads">iOS 17+ · $0.99 一次买断 · 无订阅 · 零广告 · 零上传</span>
+
+  <h1>Shot<span>Craft</span></h1>
+  <p class="lead" data-zh="暗房冲印台 × 设计工作室：样机套壳、长图拼接、隐私标注与防盗水印、切片工坊，四合一。全部在你的 iPhone 本机离线完成，图片不会离开这台手机。"
+     data-en="A darkroom bench meets a design studio: device mockups, long-image stitching, privacy marks with an anti-theft watermark, and grid slicing — four tools in one. Everything runs on your iPhone, and your images never leave it.">暗房冲印台 × 设计工作室：样机套壳、长图拼接、隐私标注与防盗水印、切片工坊，四合一。全部在你的 iPhone 本机离线完成，图片不会离开这台手机。</p>
+
+  <div class="tiles">
+    <div class="tile"><b>4</b><span data-zh="大工具：样机 · 拼接 · 标注 · 切片" data-en="tools: Mockup · Stitch · Annotate · Slice">大工具：样机 · 拼接 · 标注 · 切片</span></div>
+    <div class="tile"><b>12</b><span data-zh="种背景：6 渐变 + 6 纯色 · 3 种边框" data-en="backgrounds (6 gradients + 6 solids) · 3 frames">种背景：6 渐变 + 6 纯色 · 3 种边框</span></div>
+    <div class="tile"><b>$0.99</b><span data-zh="一次买断 · 终身可用 · 支持家人共享" data-en="one-time · keep forever · family sharing">一次买断 · 终身可用 · 支持家人共享</span></div>
+  </div>
+
+  <h2 data-zh="能做什么" data-en="What it does">能做什么</h2>
+  <ul class="features">
+    <li data-zh="<b>样机套壳</b>：内置音乐 / 天气 / 订单 3 张代码绘制的示例图，打开即见效果，也可以从相册选截图。iPhone 16 Pro 钛金属框（含灵动岛）、Mac 极简窗口框、纯圆角卡片；6 款渐变 + 6 款纯色背景，内边距、圆角、阴影强度随你调；导出 2400px 高清 PNG 到相册或直接系统分享。"
+        data-en="<b>Mockups</b>: three code-drawn sample screenshots (Music / Weather / Order) so there is something to preview right away, plus any photo you pick from your library. iPhone 16 Pro titanium frame (with Dynamic Island), Mac window frame, or a plain rounded card; 6 gradients + 6 solids, with padding, corner radius and shadow sliders; export a 2400px HD PNG to Photos or share it right from the system share sheet."><b>样机套壳</b>：内置音乐 / 天气 / 订单 3 张代码绘制的示例图，打开即见效果，也可以从相册选截图。iPhone 16 Pro 钛金属框（含灵动岛）、Mac 极简窗口框、纯圆角卡片；6 款渐变 + 6 款纯色背景，内边距、圆角、阴影强度随你调；导出 2400px 高清 PNG 到相册或直接系统分享。</li>
+    <li data-zh="<b>长图拼接</b>：一次多选图片，上下（或左右）调序、删除；竖向 / 横向拼接，间距、底色、圆角自由调节，自动等宽 / 等高对齐并导出高清长图。"
+        data-en="<b>Stitching</b>: pick several images at once, reorder or remove them, then stitch vertically or horizontally with adjustable gap, background color and corner radius. Everything is aligned automatically and exported as one crisp long image."><b>长图拼接</b>：一次多选图片，上下（或左右）调序、删除；竖向 / 横向拼接，间距、底色、圆角自由调节，自动等宽 / 等高对齐并导出高清长图。</li>
+    <li data-zh="<b>隐私标注</b>：手指在图片上直接拖拽——马赛克（Core Image 真实像素化）、纯黑 / 纯白遮盖条、高亮红框、荧光笔，支持撤销与清空；一键斜向全图防盗水印，默认文字 @Qgg1688，可自定义文字、透明度与密度。"
+        data-en="<b>Privacy annotate</b>: drag directly on the image — mosaic (real pixelation via Core Image), black or white cover bars, a red highlight box, a highlighter — with undo and clear. One tap adds a diagonal anti-theft watermark across the whole image (default @Qgg1688, with custom text, opacity and density)."><b>隐私标注</b>：手指在图片上直接拖拽——马赛克（Core Image 真实像素化）、纯黑 / 纯白遮盖条、高亮红框、荧光笔，支持撤销与清空；一键斜向全图防盗水印，默认文字 @Qgg1688，可自定义文字、透明度与密度。</li>
+    <li data-zh="<b>切片工坊</b>：3×3 九宫格、2×2 四宫格、1×3 横向三连、3×1 竖向长切，实时虚线参考线预览，一键切出全部子图，逐张保存 / 分享，或一键批量存入相册。"
+        data-en="<b>Slice studio</b>: 3×3, 2×2, 1×3 and 3×1 layouts with live dashed guides. Cut the image in one tap and save or share each tile, or batch-save every slice to Photos in one go."><b>切片工坊</b>：3×3 九宫格、2×2 四宫格、1×3 横向三连、3×1 竖向长切，实时虚线参考线预览，一键切出全部子图，逐张保存 / 分享，或一键批量存入相册。</li>
+    <li data-zh="<b>免费版与 ShotCraft Pro</b>：基础样机套壳、基础拼接与切片、马赛克 / 遮盖条 / 红框 / 荧光笔一直免费。$0.99 一次买断的 ShotCraft Pro（终身可用、支持家人共享）解锁全部 6 款渐变背景、Mac 极简窗口样机、长图无限张拼接、防盗水印自定义（文字 / 透明度 / 密度）以及一键批量导出全部切片。"
+        data-en="<b>Free plan &amp; ShotCraft Pro</b>: basic mockups, basic stitching and slicing, and mosaic / cover bars / red box / highlighter are always free. ShotCraft Pro — $0.99 once, keep forever, family sharing supported — unlocks all 6 gradients, the Mac window frame, unlimited stitching, custom watermark text / opacity / density, and one-tap batch export of every slice."><b>免费版与 ShotCraft Pro</b>：基础样机套壳、基础拼接与切片、马赛克 / 遮盖条 / 红框 / 荧光笔一直免费。$0.99 一次买断的 ShotCraft Pro（终身可用、支持家人共享）解锁全部 6 款渐变背景、Mac 极简窗口样机、长图无限张拼接、防盗水印自定义（文字 / 透明度 / 密度）以及一键批量导出全部切片。</li>
+    <li data-zh="<b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 ShotCraft 打分」直达 App Store 评分。"
+        data-en="<b>The usual six</b>: day / night / follow-system toggle; instant Simplified Chinese and English switching; a permanent 𝕏 @Qgg1688 link; the feedback mailbox gegesuiyuan@gmail.com; purely voluntary sharing (nothing is locked behind it); and “Rate us” in Settings opening the native App Store review prompt."><b>出厂六件套</b>：白天 / 夜晚 / 跟随系统一键切换；简体中文与 English 即时切换；常驻 𝕏 @Qgg1688 入口；反馈邮箱 gegesuiyuan@gmail.com；纯自愿的推荐分享（绝不做分享解锁）；设置页「给 ShotCraft 打分」直达 App Store 评分。</li>
+  </ul>
+
+  <div class="note" data-zh="隐私说清楚：所有图片只在 iPhone 本机内存中处理，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。"
+       data-en="Privacy, plainly: every image is processed in memory on your iPhone and is never uploaded. No account, no server, no ads, no analytics SDK, and no data collected.">隐私说清楚：所有图片只在 iPhone 本机内存中处理，不上传任何服务器。没有账号、没有服务器、没有广告、没有分析 SDK，不收集任何数据。</div>
+
+  <h2 data-zh="隐私与离线" data-en="Privacy &amp; offline">隐私与离线</h2>
+  <ul class="features">
+    <li data-zh="<b>零网络请求</b>：全工程没有任何网络代码，开着飞行模式也能使用全部功能（恢复购买除外）。"
+        data-en="<b>Zero network calls</b>: there is no networking code in the app; every feature works in airplane mode (restore purchase aside)."><b>零网络请求</b>：全工程没有任何网络代码，开着飞行模式也能使用全部功能（恢复购买除外）。</li>
+    <li data-zh="<b>权限用得最少</b>：只申请相册权限——用来读取你挑选的图片，以及把导出的图片保存回相册。没有定位、相机、麦克风、通讯录权限。"
+        data-en="<b>Minimal permissions</b>: only Photos — to read the images you pick and to save exported images back to your library. No location, camera, microphone or contacts access."><b>权限用得最少</b>：只申请相册权限——用来读取你挑选的图片，以及把导出的图片保存回相册。没有定位、相机、麦克风、通讯录权限。</li>
+    <li data-zh="<b>设置只在本机</b>：仅外观、语言、水印等轻量设置保存在本机；图片本身不会被保存或上传。"
+        data-en="<b>Settings stay on-device</b>: only lightweight settings (appearance, language, watermark) are stored on this iPhone; images themselves are never stored or uploaded."><b>设置只在本机</b>：仅外观、语言、水印等轻量设置保存在本机；图片本身不会被保存或上传。</li>
+  </ul>
+
+  <h2 data-zh="了解更多" data-en="Learn more">了解更多</h2>
+  <a class="card" href="privacy-policy.html">
+    <strong data-zh="隐私政策" data-en="Privacy policy">隐私政策</strong>
+    <span data-zh="ShotCraft 收集（以及完全不收集）哪些数据" data-en="What ShotCraft does — and does not — collect">ShotCraft 收集（以及完全不收集）哪些数据</span>
+  </a>
+  <a class="card" href="support.html">
+    <strong data-zh="技术支持" data-en="Technical support">技术支持</strong>
+    <span data-zh="常见问题、导出与相册权限、Pro 购买与恢复、联系方式" data-en="FAQ: exports &amp; Photos access, Pro purchase &amp; restore, contact">常见问题、导出与相册权限、Pro 购买与恢复、联系方式</span>
+  </a>
+  <a class="card" href="https://x.com/Qgg1688">
+    <strong>𝕏 @Qgg1688</strong>
+    <span data-zh="开发者的 X，更新与新应用都在这里" data-en="The maker on X — updates and new apps">开发者的 X，更新与新应用都在这里</span>
+  </a>
+  <a class="card" href="mailto:gegesuiyuan@gmail.com">
+    <strong data-zh="反馈邮箱" data-en="Feedback email">反馈邮箱</strong>
+    <span>gegesuiyuan@gmail.com</span>
+  </a>
+
+  <footer>
+    <span data-zh="© 2026 曹相勤 · ShotCraft 1.0.0" data-en="© 2026 xiangqin cao · ShotCraft 1.0.0">© 2026 曹相勤 · ShotCraft 1.0.0</span> ·
+    <a href="https://x.com/Qgg1688">@Qgg1688</a> ·
+    <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('langBtn');
+  function apply(lang) {
+    var key = lang === 'zh' ? 'data-zh' : 'data-en';
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var value = el.getAttribute(key);
+      if (value !== null) el.innerHTML = value;
+    });
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    var zhTitle = document.documentElement.getAttribute('data-title-zh');
+    var enTitle = document.documentElement.getAttribute('data-title-en');
+    if (zhTitle && enTitle) document.title = lang === 'zh' ? zhTitle : enTitle;
+    btn.textContent = lang === 'zh' ? 'EN' : '中文';
+    try { localStorage.setItem('shotcraft.lang', lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('shotcraft.lang'); } catch (e) {}
+  apply(saved || 'zh');
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('lang') === 'zh-CN' ? 'en' : 'zh');
+  });
+})();
+</script>
+</body>
+</html>
